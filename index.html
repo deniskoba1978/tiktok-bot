@@ -271,3 +271,48 @@
             generateFallback(topic, goal, style);
         } finally {
             btn.disabled = false;
+            btn.textContent = "Сгенерировать сценарий";
+        }
+    }
+
+    function generateFallback(topic, goal, style) {
+        const resultDiv = document.getElementById('result');
+        const fallbackText = `🎬 БАЗОВЫЙ СЦЕНАРИЙ: "${topic.toUpperCase()}"\n\n` +
+            `⚡ 0:00 – 0:03 | ХУК:\n` +
+            `[Текст на экране]: ${topic.toUpperCase()} — НЕ ДЕЛАЙ ЭТОГО!\n` +
+            `[Озвучка]: "90% новичков допускают эту ошибку в теме '${topic}', хотя решение занимает 2 минуты..."\n\n` +
+            `📌 0:03 – 0:30 | ОСНОВНАЯ ЧАСТЬ (${style}):\n` +
+            `• Покажите проблему крупным планом.\n` +
+            `• Дайте 2–3 конкретных шага по теме "${topic}" без лишней воды.\n` +
+            `• Покажите готовый результат на экране.\n\n` +
+            `🎯 0:30 – 0:40 | ФИНАЛ (${goal}):\n` +
+            `[Озвучка]: "Переходи по ссылке в шапке профиля, там я оставил полную инструкцию!"\n\n` +
+            `💡 Совет: вставьте бесплатный API-ключ в настройках выше, чтобы нейросеть написала уникальный текст под ваш запрос.`;
+
+        resultDiv.innerHTML = `<span class="status-badge">📋 Режим шаблона (ключ ИИ не указан)</span>` + escapeHtml(fallbackText);
+        resultDiv.style.display = 'block';
+        document.getElementById('copyBtn').style.display = 'block';
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function copyText() {
+        const resultDiv = document.getElementById('result');
+        const clone = resultDiv.cloneNode(true);
+        const badge = clone.querySelector('.status-badge');
+        if (badge) badge.remove();
+
+        navigator.clipboard.writeText(clone.textContent.trim()).then(() => {
+            const btn = document.getElementById('copyBtn');
+            btn.textContent = 'Скопировано!';
+            setTimeout(() => btn.textContent = 'Скопировать сценарий', 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
