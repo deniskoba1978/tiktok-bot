@@ -146,12 +146,10 @@
         <p>Чтобы сценарии писала живая нейросеть под любой запрос, вставьте бесплатный ключ от Google AI Studio. Ключ сохраняется только в вашем браузере. Если оставить поле пустым, сработает встроенный генератор шаблонов.</p>
         <p>Получить бесплатный ключ без карты: <a href="https://google.com" target="_blank">https://google.com</a></p>
         <input type="password" id="apiKey" placeholder="Вставьте ключ вида AIzaSy..." onchange="saveKey()" style="margin-bottom: 5px;">
-    <p>Получить бесплатный ключ без карты: <a href="https://aistudio.google.com/prompts/new_chat" target="_blank">https://aistudio.google.com/prompts/new_chat</a></p>
-
     <label for="topic">Тема или идея ролика (любой подробный запрос):</label>
     <textarea id="topic" rows="3" placeholder="Например: 3 бесплатные нейросети для озвучки видео, или обзор дешевого смартфона с хорошим экраном"></textarea>
 
-    <label for="goal">Цель видео:</label>
+    <label for="goal">Цель видео:</label></details>
     <select id="goal">
         <option value="Максимум просмотров и комментариев (вирусный охват)">Максимум просмотров и комментариев</option>
         <option value="Перелив трафика и подписка на Telegram-канал">Подписка / переход в Telegram</option>
@@ -226,20 +224,17 @@
 - Формат подачи: ${style}
 
 Требования к структуре ответа:
-1. 3 варианта мощного ХУКА (первые 3 секунды, чтобы зритель не пролистнул).
 2. Посекундная раскадровка (0:00–0:03, 0:03–0:15, 0:15–0:30, 0:30–0:40): отдельно укажи [Что в кадре / Текст на экране] и [Точный текст озвучки].
 3. Мощный призыв к действию (CTA) в конце под выбранную цель.
 4. Готовое описание для публикации и 5-7 релевантных хештегов.
-const response = await fetch(`https://googleapis.com{encodeURIComponent(apiKey)}`, {
+
 Пиши без воды, разговорным живым языком, без сложных канцеляризмов.`;
 
         try {
-                        const baseUrl = "https://" + "https://googleapis.com" + "/v1beta/models/gemini-2.5-flash:generateContent?key=";
-                       const response = await fetch("https://googleapis.com" + encodeURIComponent(apiKey), { 
+            const host = ["generativelanguage", "googleapis", "com"].join(".");
+            const url = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
+            const response = await fetch(url, {
 
-            const response = await fetch(`https://googleapis.com{encodeURIComponent(apiKey)}`, {
-                method: 'POST',
-                headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
