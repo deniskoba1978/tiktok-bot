@@ -143,10 +143,13 @@
 
     <details class="api-box" id="apiDetails">
         <summary>⚙️ Настройка ИИ (вставить бесплатный API-ключ Gemini)</summary>
-                <p>Чтобы сценарии писала живая нейросеть под любой запрос, вставьте бесплатный ключ от Google AI Studio. Ключ сохраняется только в вашем браузере. Если оставить поле пустым, сработает встроенный генератор шаблонов.</p>
-        <p>Получить бесплатный ключ без карты: <a href="https://google.com" target="_blank" rel="noopener noreferrer">https://google.com</a></p>
+        <p>Чтобы сценарии писала нейросеть под любой запрос, вставьте бесплатный ключ от Google AI Studio. Ключ сохраняется только в вашем браузере. Если оставить поле пустым, сработает встроенный генератор шаблонов.</p>
+        <p>Получить бесплатный ключ: 
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>
+        </p>
         <input type="password" id="apiKey" placeholder="Вставьте ключ вида AIzaSy..." onchange="saveKey()" style="margin-bottom: 5px;">
     </details>
+
     <label for="topic">Тема или идея ролика (любой подробный запрос):</label>
     <textarea id="topic" rows="3" placeholder="Например: 3 бесплатные нейросети для озвучки видео, или обзор дешевого смартфона с хорошим экраном"></textarea>
 
@@ -191,6 +194,7 @@
 
     async function generateScript() {
         const topic = document.getElementById('topic').value.trim();
+
         if (!topic) {
             alert("Пожалуйста, введите тему или идею ролика!");
             return;
@@ -222,6 +226,7 @@
 - Формат подачи: ${style}
 
 Требования к структуре ответа:
+1. Сильный хук в первые 3 секунды.
 2. Посекундная раскадровка (0:00–0:03, 0:03–0:15, 0:15–0:30, 0:30–0:40): отдельно укажи [Что в кадре / Текст на экране] и [Точный текст озвучки].
 3. Мощный призыв к действию (CTA) в конце под выбранную цель.
 4. Готовое описание для публикации и 5-7 релевантных хештегов.
@@ -230,11 +235,8 @@
 
         try {
             const host = ["generativelanguage", "googleapis", "com"].join(".");
-            const url = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
-
-            const response = await fetch(url, {
-                      const host = ["generativelanguage", "googleapis", "com"].join(".");
             const url = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent";
+
             const response = await fetch(url, {
                 method: 'POST',
                 headers: {
@@ -244,8 +246,9 @@
                 body: JSON.stringify({
                     contents: [{
                         parts: [{ text: prompt }]
-                    }],
-
+                    }]
+                })
+            });
 
             const data = await response.json();
 
@@ -254,6 +257,7 @@
             }
 
             const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
             if (!aiText) {
                 throw new Error("Нейросеть вернула пустой ответ.");
             }
@@ -273,6 +277,7 @@
 
     function generateFallback(topic, goal, style) {
         const resultDiv = document.getElementById('result');
+
         const fallbackText = `🎬 БАЗОВЫЙ СЦЕНАРИЙ: "${topic.toUpperCase()}"\n\n` +
             `⚡ 0:00 – 0:03 | ХУК:\n` +
             `[Текст на экране]: ${topic.toUpperCase()} — НЕ ДЕЛАЙ ЭТОГО!\n` +
@@ -300,6 +305,7 @@
         const resultDiv = document.getElementById('result');
         const clone = resultDiv.cloneNode(true);
         const badge = clone.querySelector('.status-badge');
+
         if (badge) badge.remove();
 
         navigator.clipboard.writeText(clone.textContent.trim()).then(() => {
