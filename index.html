@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ИИ-Генератор сценариев для TikTok / Shorts / Reels</title>
     <style>
         body {
@@ -146,10 +146,12 @@
         <p>Чтобы сценарии писала живая нейросеть под любой запрос, вставьте бесплатный ключ от Google AI Studio. Ключ сохраняется только в вашем браузере. Если оставить поле пустым, сработает встроенный генератор шаблонов.</p>
         <p>Получить бесплатный ключ без карты: <a href="https://google.com" target="_blank">https://google.com</a></p>
         <input type="password" id="apiKey" placeholder="Вставьте ключ вида AIzaSy..." onchange="saveKey()" style="margin-bottom: 5px;">
+    </details>
+
     <label for="topic">Тема или идея ролика (любой подробный запрос):</label>
     <textarea id="topic" rows="3" placeholder="Например: 3 бесплатные нейросети для озвучки видео, или обзор дешевого смартфона с хорошим экраном"></textarea>
 
-    <label for="goal">Цель видео:</label></details>
+    <label for="goal">Цель видео:</label>
     <select id="goal">
         <option value="Максимум просмотров и комментариев (вирусный охват)">Максимум просмотров и комментариев</option>
         <option value="Перелив трафика и подписка на Telegram-канал">Подписка / переход в Telegram</option>
@@ -165,7 +167,6 @@
 
     <button id="genBtn" onclick="generateScript()">Сгенерировать сценарий</button>
 
-    <!-- МЕСТО ДЛЯ ВАШЕЙ РЕКЛАМЫ ИЛИ ПАРТНЕРСКОЙ ССЫЛКИ -->
     <div class="ad-slot">
         🔥 Полезно: <a href="https://t.me" target="_blank">Наш Telegram-канал с готовыми промптами и способами монетизации →</a>
     </div>
@@ -175,7 +176,6 @@
 </div>
 
 <script>
-    // Загружаем сохраненный ключ при открытии страницы
     window.onload = function() {
         const savedKey = localStorage.getItem('gemini_api_key');
         if (savedKey) {
@@ -204,7 +204,6 @@
         const resultDiv = document.getElementById('result');
         const copyBtn = document.getElementById('copyBtn');
 
-        // Если ключ не введен — используем запасной шаблонный генератор
         if (!apiKey) {
             generateFallback(topic, goal, style);
             return;
@@ -233,8 +232,10 @@
         try {
             const host = ["generativelanguage", "googleapis", "com"].join(".");
             const url = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
-            const response = await fetch(url, {
 
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
