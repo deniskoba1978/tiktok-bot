@@ -233,7 +233,7 @@
             const url = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
 
             const response = await fetch(url, {
-                         const host = ["generativelanguage", "googleapis", "com"].join(".");
+                      const host = ["generativelanguage", "googleapis", "com"].join(".");
             const url = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent";
             const response = await fetch(url, {
                 method: 'POST',
@@ -241,13 +241,11 @@
                     'Content-Type': 'application/json',
                     'x-goog-api-key': apiKey
                 },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{ text: prompt }]
                     }],
-                    generationConfig: {
-                        temperature: 0.85,
-                        maxOutputTokens: 1500
-                    }
-                })
-            });
+
 
             const data = await response.json();
 
